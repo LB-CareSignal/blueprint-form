@@ -1,7 +1,7 @@
 {
   "name": "@lightbeamhealth/blueprint-form",
   "description": "A form composition layer for BlueprintJS using Formik.",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "author": "Lightbeam Health Solutions",
   "license": "MIT",
   "repository": {
@@ -34,7 +34,7 @@
     "@blueprintjs/core": "^6.0.0",
     "@blueprintjs/datetime": "^6.0.0",
     "moment": "^2.31.0",
-    "moment-timezone": "^0.5.48",
+    "moment-timezone": "^0.5.48 || ^0.6.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
   },
