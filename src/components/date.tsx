@@ -28,6 +28,20 @@ interface DateInputState {
 const DEFAULT_MIN = moment().subtract(150, 'years').toDate();
 const DEFAULT_MAX = moment().add(50, 'years').toDate();
 
+// With no date selected, Blueprint opens the calendar on today's month, or
+// halfway between min and max when today is out of range (decades away with
+// the defaults). Open on the nearest allowed month instead.
+const GetInitialMonth = (min: Date, max: Date): Date | undefined => {
+  const today = new Date();
+  if (today < min) {
+    return min;
+  }
+  if (today > max) {
+    return max;
+  }
+  return undefined;
+};
+
 class DateInput extends Markup<DateInputProps & { formik?: FormikContextType<FormikValues> }, DateInputState> {
 
   public readonly type: MarkupType = MarkupType.Date;
@@ -134,6 +148,8 @@ class DateInput extends Markup<DateInputProps & { formik?: FormikContextType<For
     if (meta.value instanceof Date && !isNaN(meta.value.getTime())) {
       fieldValue = meta.value.toISOString();
     }
+    const minDate = this.props.min || DEFAULT_MIN;
+    const maxDate = this.props.max || DEFAULT_MAX;
     return (
       <_DateInput
         className={this.props.className}
@@ -143,8 +159,11 @@ class DateInput extends Markup<DateInputProps & { formik?: FormikContextType<For
         placeholder={this.props.format || DEFAULT_FORMAT}
         showActionsBar
         canClearSelection={false}
-        minDate={this.props.min || DEFAULT_MIN}
-        maxDate={this.props.max || DEFAULT_MAX}
+        minDate={minDate}
+        maxDate={maxDate}
+        // initialMonth takes priority over the selected date, so only set it
+        // when there isn't one
+        initialMonth={fieldValue == null ? GetInitialMonth(minDate, maxDate) : undefined}
         inputProps={{
           inputRef: (ref) => this.ref = ref,
           id: this.id,
