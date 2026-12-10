@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-12-10
+
 - `DateInput`, `StartDateInput` and `EndDateInput`: when no date is selected and today is outside `min`/`max`, the calendar now opens on the nearest allowed month. It used to open halfway between them (in 2051 for a `min` of tomorrow and the default `max`).
 - Allow `moment-timezone` 0.6 as a peer dependency (`^0.5.48 || ^0.6.0`).
 
